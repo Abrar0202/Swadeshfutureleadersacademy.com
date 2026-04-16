@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admission Form</title>
+  <style>
+    body {font-family: Arial; background:#f4f7fb; margin:0;}
+    .box {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Admission Form</h2>
+  <input type="text" placeholder="Student Name">
+  <input type="date">
+  <select>
+    <option>Select Class</option>
+    <option>1</option>
+    <option>2</option>
+    <option>3</option>
+    <option>10</option>
+    <option>12</option>
+  </select>
+  <input type="text" placeholder="Parent Name">
+  <input type="email" placeholder="Email">
+  <input type="text" placeholder="Phone">
+  <button>Submit</button>
+</div>
+
+</body>
+</html>
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export default function SchoolApp() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [role, setRole] = useState("");
+  const [form, setForm] = useState({ username: "", password: "", role: "student" });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleLogin = () => {
+    if (form.username && form.password) {
+      setRole(form.role);
+      setLoggedIn(true);
+    }
+  };
+
+  const logout = () => {
+    setLoggedIn(false);
+    setRole("");
+    setForm({ username: "", password: "", role: "student" });
+  };
+
+  if (!loggedIn) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 p-4">
+        <Card className="w-full max-w-md p-6 rounded-2xl shadow-2xl">
+          <CardContent>
+            <h1 className="text-2xl font-bold mb-5 text-center">School Login</h1>
+
+            <Input
+              placeholder="Username"
+              className="mb-3"
+              value={form.username}
+              onChange={(e) => setForm({ ...form, username: e.target.value })}
+            />
+
+            <Input
+              type="password"
+              placeholder="Password"
+              className="mb-3"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+            />
+
+            <select
+              className="w-full p-2 mb-4 border rounded-lg"
+              value={form.role}
+              onChange={(e) => setForm({ ...form, role: e.target.value })}
+            >
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+            </select>
+
+            <Button className="w-full" onClick={handleLogin}>
+              Login
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {/* Top Header */}
+      <header className="flex justify-between items-center bg-blue-900 text-white p-4">
+        <h1 className="text-lg md:text-2xl font-bold">Green Valley School</h1>
+
+        <div className="flex items-center gap-3">
+          <span className="hidden md:block">Logged in as: {role}</span>
+          <Button onClick={logout}>Logout</Button>
+        </div>
+      </header>
+
+      <div className="flex flex-1 flex-col md:flex-row">
+        {/* Sidebar (Desktop) */}
+        <aside className="hidden md:block w-64 bg-white shadow-lg p-4">
+          <h2 className="font-bold mb-4">Menu</h2>
+          <ul className="space-y-2">
+            <li className="hover:text-blue-600 cursor-pointer">Dashboard</li>
+            <li className="hover:text-blue-600 cursor-pointer">Profile</li>
+            <li className="hover:text-blue-600 cursor-pointer">Settings</li>
+          </ul>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 p-4 md:p-6 grid gap-4 md:grid-cols-2">
+          <Card className="rounded-2xl shadow">
+            <CardContent>
+              <h2 className="text-xl font-bold">Welcome, {role}</h2>
+              <p className="mt-2 text-gray-600">You are logged in successfully.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow">
+            <CardContent>
+              <h2 className="text-xl font-bold">Dashboard</h2>
+
+              {role === "student" ? (
+                <ul className="mt-3 space-y-1 list-disc ml-5">
+                  <li>View Subjects</li>
+                  <li>Check Grades</li>
+                  <li>Submit Assignments</li>
+                </ul>
+              ) : (
+                <ul className="mt-3 space-y-1 list-disc ml-5">
+                  <li>Manage Classes</li>
+                  <li>Upload Marks</li>
+                  <li>Take Attendance</li>
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        </main>
+      </div>
+
+      {/* Mobile Bottom Bar */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-inner flex justify-around p-3">
+        <button className="text-sm">Home</button>
+        <button className="text-sm">Menu</button>
+        <button className="text-sm">Profile</button>
+      </nav>
+    </div>
+  );
+}
